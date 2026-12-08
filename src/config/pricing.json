@@ -1,0 +1,123 @@
+{
+  "$comment": "Editable price catalog. MXN unless 'currency' says otherwise. Each price carries source, checkedAt (YYYY-MM-DD) and status: verified | reference | estimate. See docs/PRICING.md before changing. Nothing here is an official quote.",
+  "fx": { "rate": 18.0, "date": null, "source": "Supuesto editable (no es un tipo de cambio oficial)", "isReal": false },
+  "hardware": [
+    {
+      "id": "mini-m6-16", "family": "mac-mini", "label": "Mac mini · M6 · 16 GB",
+      "chip": "Apple M6 · CPU 12 núcleos · GPU 12 núcleos", "memoryGB": 16, "storageGB": 256, "units": 1,
+      "priceMin": 15000, "priceMax": 25000, "listPrice": 19999, "avgPowerW": 10,
+      "use": { "es": "Orquestación y modelos mediante APIs.", "en": "Orchestration and API-based models." },
+      "localModels": "3B–8B",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "verified", "note": "Precio de lista Apple MX (16 GB / 256 GB)." }
+    },
+    {
+      "id": "mini-m6-24", "family": "mac-mini", "label": "Mac mini · M6 · 24 GB",
+      "chip": "Apple M6 · CPU 12 núcleos · GPU 12 núcleos", "memoryGB": 24, "storageGB": 256, "units": 1,
+      "priceMin": 22000, "priceMax": 32000, "listPrice": 24999, "avgPowerW": 12,
+      "use": { "es": "Infraestructura híbrida ligera.", "en": "Light hybrid infrastructure." },
+      "localModels": "7B–14B",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "reference", "note": "Precio base + $5,000 por 24 GB según el configurador de Apple MX; confirmar antes de cotizar." }
+    },
+    {
+      "id": "mini-m6-32", "family": "mac-mini", "label": "Mac mini · M6 · 32 GB",
+      "chip": "Apple M6 · CPU 12 núcleos · GPU 12 núcleos", "memoryGB": 32, "storageGB": 256, "units": 1,
+      "priceMin": 28000, "priceMax": 40000, "listPrice": 29999, "avgPowerW": 14,
+      "use": { "es": "Infraestructura híbrida profesional.", "en": "Professional hybrid infrastructure." },
+      "localModels": "8B–32B",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "reference", "note": "Precio base + $10,000 por 32 GB según el configurador de Apple MX; confirmar antes de cotizar." }
+    },
+    {
+      "id": "mini-m5pro-48", "family": "mac-mini", "label": "Mac mini · M5 Pro · 48 GB",
+      "chip": "Apple M5 Pro", "memoryGB": 48, "storageGB": 512, "units": 1,
+      "priceMin": 40000, "priceMax": 60000, "listPrice": null, "avgPowerW": 25,
+      "use": { "es": "Inferencia local de mayor capacidad.", "en": "Higher-capacity local inference." },
+      "localModels": "14B–32B",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "estimate", "note": "El M5 Pro parte de $39,999 MXN con 24 GB (Xataka MX / Apple MX). El precio con 48 GB no fue verificado." }
+    },
+    {
+      "id": "mini-m5pro-64", "family": "mac-mini", "label": "Mac mini · M5 Pro · 64 GB",
+      "chip": "Apple M5 Pro", "memoryGB": 64, "storageGB": 512, "units": 1,
+      "priceMin": 50000, "priceMax": 75000, "listPrice": null, "avgPowerW": 28,
+      "use": { "es": "Modelos locales de mayor tamaño.", "en": "Larger local models." },
+      "localModels": "32B–70B",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "estimate", "note": "Precio con 64 GB no verificado; rango orientativo." }
+    },
+    {
+      "id": "mini-dual", "family": "mac-mini", "label": "Dos Mac mini",
+      "chip": "2 × Mac mini (configuración por definir)", "memoryGB": 32, "storageGB": 256, "units": 2,
+      "priceMin": 40000, "priceMax": 120000, "listPrice": null, "avgPowerW": 26,
+      "use": { "es": "Separación de cargas o redundancia.", "en": "Workload separation or redundancy." },
+      "localModels": "—",
+      "source": { "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini", "checkedAt": "2026-12-08", "status": "estimate", "note": "Rango para el par de equipos. Dos equipos NO suman su memoria para un mismo modelo." }
+    },
+    {
+      "id": "studio", "family": "alternative", "label": "Mac Studio",
+      "chip": "Chip Max / Ultra (por verificar)", "memoryGB": 64, "storageGB": 512, "units": 1,
+      "priceMin": 58000, "priceMax": 120000, "listPrice": null, "avgPowerW": 45,
+      "use": { "es": "Centralizar varias sucursales o modelos locales grandes.", "en": "Centralize several branches or large local models." },
+      "localModels": "32B–70B+",
+      "source": { "url": "https://www.apple.com/mx/mac-studio/", "checkedAt": "2026-12-08", "status": "estimate", "note": "Precio y configuración por verificar; el precio base no necesariamente incluye 64 GB." }
+    },
+    {
+      "id": "minipc-ryzen", "family": "alternative", "label": "Mini PC Ryzen 7 · 32 GB (Linux)",
+      "chip": "AMD Ryzen 7 (sin GPU dedicada)", "memoryGB": 32, "storageGB": 1000, "units": 1,
+      "priceMin": 10000, "priceMax": 20000, "listPrice": null, "avgPowerW": 25,
+      "use": { "es": "Servidor económico de automatizaciones y agentes con APIs.", "en": "Low-cost server for automations and API-based agents." },
+      "localModels": "Limitado",
+      "source": { "url": "", "checkedAt": "2026-12-08", "status": "estimate", "note": "Rango orientativo; poco adecuado para inferencia local intensiva." }
+    },
+    {
+      "id": "ws-5070ti", "family": "alternative", "label": "Workstation NVIDIA RTX 5070 Ti · 16 GB VRAM",
+      "chip": "GPU NVIDIA RTX 5070 Ti (CUDA)", "memoryGB": 16, "storageGB": 2000, "units": 1,
+      "priceMin": 55000, "priceMax": 75000, "listPrice": null, "avgPowerW": 180,
+      "use": { "es": "Inferencia acelerada con CUDA y visión artificial.", "en": "CUDA-accelerated inference and computer vision." },
+      "localModels": "7B–14B",
+      "source": { "url": "", "checkedAt": "2026-12-08", "status": "estimate", "note": "Rango orientativo de equipos armados en México; memoria = VRAM." }
+    },
+    {
+      "id": "ws-5090", "family": "alternative", "label": "Workstation NVIDIA RTX 5090 · 32 GB VRAM",
+      "chip": "GPU NVIDIA RTX 5090 (CUDA)", "memoryGB": 32, "storageGB": 2000, "units": 1,
+      "priceMin": 135000, "priceMax": 175000, "listPrice": null, "avgPowerW": 350,
+      "use": { "es": "Procesamiento intensivo; difícil de justificar para una sola inmobiliaria.", "en": "Intensive processing; hard to justify for a single agency." },
+      "localModels": "14B–32B",
+      "source": { "url": "", "checkedAt": "2026-12-08", "status": "estimate", "note": "Rango orientativo; memoria = VRAM." }
+    }
+  ],
+  "cloud": [
+    { "id": "vps-basic", "kind": "app", "label": { "es": "VPS básico", "en": "Basic VPS" }, "pricing": "monthly", "currency": "MXN", "min": 300, "max": 1000, "provider": "DigitalOcean / Hetzner", "cpu": "2 vCPU", "ramGB": 4 },
+    { "id": "server-pro", "kind": "app", "label": { "es": "Servidor profesional", "en": "Professional server" }, "pricing": "monthly", "currency": "MXN", "min": 1000, "max": 3500, "provider": "AWS / GCP / Azure", "cpu": "4 vCPU", "ramGB": 16 },
+    { "id": "enterprise-infra", "kind": "app", "label": { "es": "Infraestructura empresarial", "en": "Enterprise infrastructure" }, "pricing": "monthly", "currency": "MXN", "min": 3500, "max": 12000, "provider": "AWS / GCP / Azure", "cpu": "8+ vCPU", "ramGB": 32 },
+    { "id": "db-managed", "kind": "db", "label": { "es": "Base de datos administrada", "en": "Managed database" }, "pricing": "monthly", "currency": "MXN", "min": 300, "max": 3000, "provider": "", "cpu": "", "ramGB": null },
+    { "id": "gpu-ondemand", "kind": "gpu", "label": { "es": "GPU bajo demanda", "en": "On-demand GPU" }, "pricing": "hourly", "currency": "USD", "min": 0.5, "max": 3.0, "provider": "RunPod / Vast.ai", "cpu": "", "ramGB": null },
+    { "id": "ai-api", "kind": "api", "label": { "es": "Consumo de APIs de IA", "en": "AI API consumption" }, "pricing": "monthly", "currency": "MXN", "min": 500, "max": 15000, "provider": "OpenAI / Anthropic / Google", "cpu": "", "ramGB": null },
+    { "id": "storage-backup", "kind": "storage", "label": { "es": "Almacenamiento y respaldos", "en": "Storage and backups" }, "pricing": "monthly", "currency": "MXN", "min": 200, "max": 2000, "provider": "", "cpu": "", "ramGB": null }
+  ],
+  "providers": [
+    { "id": "aws", "name": "Amazon Web Services", "kind": "cloud", "url": "https://aws.amazon.com/ec2/pricing/" },
+    { "id": "gcp", "name": "Google Cloud Platform", "kind": "cloud", "url": "https://cloud.google.com/compute/all-pricing" },
+    { "id": "azure", "name": "Microsoft Azure", "kind": "cloud", "url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/" },
+    { "id": "do", "name": "DigitalOcean", "kind": "cloud", "url": "https://www.digitalocean.com/pricing" },
+    { "id": "hetzner", "name": "Hetzner", "kind": "cloud", "url": "https://www.hetzner.com/cloud" },
+    { "id": "oracle", "name": "Oracle Cloud", "kind": "cloud", "url": "https://www.oracle.com/cloud/price-list/" },
+    { "id": "runpod", "name": "RunPod", "kind": "gpu", "url": "https://www.runpod.io/pricing" },
+    { "id": "vast", "name": "Vast.ai", "kind": "gpu", "url": "https://vast.ai/pricing" },
+    { "id": "openai", "name": "OpenAI", "kind": "ai", "url": "https://openai.com/api/pricing/" },
+    { "id": "anthropic", "name": "Anthropic", "kind": "ai", "url": "https://www.anthropic.com/pricing" },
+    { "id": "google-ai", "name": "Google AI (Gemini API)", "kind": "ai", "url": "https://ai.google.dev/gemini-api/docs/pricing" },
+    { "id": "apple", "name": "Apple México (Mac mini)", "kind": "hardware", "url": "https://www.apple.com/mx/shop/buy-mac/mac-mini" }
+  ],
+  "aiProfiles": [
+    { "id": "economy", "name": { "es": "Modelo económico", "en": "Economy model" }, "inputPerM": 0.15, "outputPerM": 0.6, "share": 0.55, "isLocal": false },
+    { "id": "general", "name": { "es": "Modelo de uso general", "en": "General-purpose model" }, "inputPerM": 3.0, "outputPerM": 15.0, "share": 0.3, "isLocal": false },
+    { "id": "reasoning", "name": { "es": "Modelo de razonamiento avanzado", "en": "Advanced reasoning model" }, "inputPerM": 5.0, "outputPerM": 25.0, "share": 0.05, "isLocal": false },
+    { "id": "local", "name": { "es": "Modelo local", "en": "Local model" }, "inputPerM": 0, "outputPerM": 0, "share": 0.1, "isLocal": true }
+  ],
+  "monthlyReference": [
+    { "label": { "es": "Modelos de IA locales", "en": "Local AI models" }, "min": 0, "max": 0, "note": { "es": "Sin consumo de API (el costo está en el hardware)", "en": "No API spend (cost sits in hardware)" } },
+    { "label": { "es": "APIs de IA externas", "en": "External AI APIs" }, "min": 500, "max": 5000, "note": { "es": "Depende de volumen y modelos", "en": "Depends on volume and models" } },
+    { "label": { "es": "Electricidad de Mac mini", "en": "Mac mini electricity" }, "min": 50, "max": 250, "note": { "es": "", "en": "" } },
+    { "label": { "es": "Infraestructura complementaria", "en": "Complementary infrastructure" }, "min": 200, "max": 1000, "note": { "es": "", "en": "" } },
+    { "label": { "es": "Respaldos y monitoreo", "en": "Backups and monitoring" }, "min": 200, "max": 800, "note": { "es": "", "en": "" } },
+    { "label": { "es": "Soporte y mantenimiento", "en": "Support and maintenance" }, "min": 5000, "max": 15000, "note": { "es": "", "en": "" } }
+  ]
+}

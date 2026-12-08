@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-internal
+dev-dist
+*.local
+.DS_Store
+test-results
+playwright-report
+capturas
+# Confidential provider-profitability tool: never in the public repo (keep locally or in a private repo)
+internal/

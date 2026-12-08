@@ -1,0 +1,79 @@
+/* MapLibre popup in the app theme (section 11 only). */
+.rei-popup .maplibregl-popup-content {
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 48px -12px rgb(0 0 0 / 0.55);
+  font-family: var(--font-sans);
+}
+.rei-popup .maplibregl-popup-close-button {
+  color: var(--fg-muted);
+  font-size: 16px;
+  padding: 2px 8px;
+  right: 2px;
+  top: 2px;
+}
+.rei-popup .maplibregl-popup-close-button:hover {
+  background: var(--surface-2);
+  border-radius: 6px;
+}
+.rei-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.rei-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.rei-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--border-strong);
+}
+.rei-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.rei-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.rei-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--border-strong);
+}
+.rei-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--border-strong);
+}
+.rei-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--border-strong);
+}
+.rei-popup .pp-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.rei-popup .pp-sub {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  margin-bottom: 8px;
+}
+.rei-popup .pp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.rei-popup .pp-row span:first-child {
+  color: var(--fg-muted);
+}
+.rei-popup .pp-row span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.rei-popup .pp-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.rei-popup .pp-good {
+  color: var(--positive);
+}
+.rei-popup .pp-bad {
+  color: var(--negative);
+}
+.rei-map .maplibregl-canvas {
+  outline: none;
+}

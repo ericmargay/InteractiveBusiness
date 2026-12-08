@@ -1,0 +1,271 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* Theme switch: dark is the default (class "dark" on <html>); light is opt-in. */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+@custom-variant present (&:where([data-mode='presentation'], [data-mode='presentation'] *));
+@custom-variant consult (&:where([data-mode='consulting'], [data-mode='consulting'] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens. Brand customization: edit ONLY this block (see docs/BRANDING.md). */
+/* ------------------------------------------------------------------ */
+:root,
+.light {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f2f4;
+  --surface-3: #e9e9ec;
+  --border: rgb(10 10 15 / 0.09);
+  --border-strong: rgb(10 10 15 / 0.16);
+  --fg: #0b0b0d;
+  --fg-muted: #5d6068;
+  --fg-subtle: #8a8d95;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(37 99 235 / 0.1);
+  --positive: #0a8a1e;
+  --positive-soft: rgb(10 138 30 / 0.1);
+  --negative: #d32f30;
+  --negative-soft: rgb(211 47 48 / 0.09);
+  --warning: #b77900;
+  --warning-soft: rgb(251 179 21 / 0.16);
+  --glow: rgb(37 99 235 / 0.12);
+  /* Chart roles (dataviz reference palette, light steps) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-muted: #a3a6ad;
+  --grid: rgb(10 10 15 / 0.07);
+  /* Data status (assessment) */
+  --st-confirmed: #0a8a1e;
+  --st-estimate: #b77900;
+  --st-demo: #6a4ce2;
+  --st-pending: #8a8d95;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-elevated: #0b0b0d;
+  --surface: #0e0e11;
+  --surface-2: #151519;
+  --surface-3: #1d1d22;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --fg: #ededef;
+  --fg-muted: #9a9ca5;
+  --fg-subtle: #6b6e77;
+  --accent: #4f8cff;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(79 140 255 / 0.14);
+  --positive: #2fd158;
+  --positive-soft: rgb(47 209 88 / 0.12);
+  --negative: #ff6b6b;
+  --negative-soft: rgb(255 107 107 / 0.12);
+  --warning: #fbb315;
+  --warning-soft: rgb(251 179 21 / 0.12);
+  --glow: rgb(79 140 255 / 0.22);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-muted: #55585f;
+  --grid: rgb(255 255 255 / 0.06);
+  --st-confirmed: #2fd158;
+  --st-estimate: #fbb315;
+  --st-demo: #9887ef;
+  --st-pending: #6b6e77;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-7: var(--series-7);
+  --color-series-8: var(--series-8);
+  --color-series-muted: var(--series-muted);
+  --color-st-confirmed: var(--st-confirmed);
+  --color-st-estimate: var(--st-estimate);
+  --color-st-demo: var(--st-demo);
+  --color-st-pending: var(--st-pending);
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'ss01', 'cv11';
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass {
+    background: color-mix(in oklab, var(--surface) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .hairline {
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .glow-accent {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
+      0 8px 40px -8px var(--glow);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Recharts: keep text in text tokens, recessive axes/grid. */
+.recharts-cartesian-axis-tick-value,
+.recharts-text {
+  fill: var(--fg-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: var(--border-strong);
+}
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* MapLibre controls in theme */
+.maplibregl-ctrl-group {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--border) !important;
+}
+.dark .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the printable proposal view (#print-root) only. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body.printing #root {
+    display: none !important;
+  }
+  body.printing #print-root {
+    display: block !important;
+  }
+}
+#print-root {
+  display: none;
+}
