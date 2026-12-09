@@ -4,7 +4,7 @@ import * as React from 'react';
 import { ArrowRight, ClipboardList, FileJson, FileSpreadsheet, FileText, Printer, TriangleAlert } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Note, Panel, SectionHeader, SectionShell, Stat } from '@/components/common/Layout';
+import { Note, Panel, SectionHeader, SectionShell, Stat, ToolOnly } from '@/components/common/Layout';
 import { StatusBadge } from '@/components/common/Status';
 import { toast } from '@/components/app/toast';
 import { goTo } from '@/components/app/nav';
@@ -470,7 +470,9 @@ export default function SummarySection() {
           <FirstPhase />
           <NextSteps />
         </div>
-        <ExportBar />
+        <ToolOnly>
+          <ExportBar />
+        </ToolOnly>
         <div className="rounded-2xl p-1">
           <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-fg-subtle">{t('Advertencias', 'Disclaimers')}</div>
           <ul className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-fg-muted md:grid-cols-2">

@@ -115,9 +115,23 @@ test('works offline once loaded (service worker)', async ({ page, context }) => 
 
 test('first visit opens the fictitious sample client (Tultitlán–Cuautitlán)', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByText('Inmobiliaria Horizonte Norte (ficticia)').first()).toBeVisible();
+  await page.waitForFunction(() => !!window.__rei);
+  await page.evaluate(() => window.__rei.getState().setUi({ sectionId: 'summary', mode: 'presentation' }));
+  await expect(page.getByRole('heading', { name: /Inmobiliaria Horizonte Norte \(ficticia\)/ })).toBeVisible();
   await page.evaluate(() => window.__rei.getState().setUi({ sectionId: 'financial', mode: 'consulting' }));
   await expect(page.getByText('Desde la propuesta').first()).toBeVisible();
+});
+
+test('presentation mode shows only the logo and the presentation (no tools)', async ({ page }) => {
+  await open(page, { mode: 'presentation', section: 'summary' });
+  await expect(page.getByText('Real Estate Intelligence').first()).toBeVisible();
+  for (const name of ['Exportar', 'Tema', 'Idioma / Language', 'Sesión', 'Moneda']) await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+  await expect(page.getByText('Exportar la propuesta')).toHaveCount(0);
+  await expect(page.getByText('Ver detalles y ajustes')).toHaveCount(0);
+  // Hidden presenter control: P switches to consulting, where the tools come back.
+  await page.locator('main').click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press('p');
+  await expect(page.getByRole('button', { name: 'Exportar' }).first()).toBeVisible();
 });
 
 test('touch swipe changes section in presentation mode', async ({ page }) => {

@@ -31,6 +31,7 @@ export function SelectionSummary() {
   const mutate = useApp((st) => st.mutate);
   const P = d.proposal;
   const usesProposal = s.financial.costSource === 'proposal';
+  const mode = useApp((st) => st.ui.mode);
   const perMonth = t('/mes', '/mo');
   return (
     <Panel
@@ -59,7 +60,7 @@ export function SelectionSummary() {
           </span>
         </div>
         <div className="flex gap-2">
-          {!usesProposal && (
+          {!usesProposal && mode === 'consulting' && (
             <Button size="sm" variant="accent" onClick={() => mutate((st) => void (st.financial.costSource = 'proposal'))}>
               <ArrowRightLeft /> {t('Usar esta propuesta en el simulador financiero', 'Use this proposal in the financial simulator')}
             </Button>

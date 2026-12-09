@@ -33,8 +33,9 @@ tabla de validación del brief, o **Nuevo cliente** para capturar datos reales e
 
 ## Dos modos, un estado
 
-* **Presentación**: pantalla completa, una sección a la vez, navegación con teclado (← → espacio), controles en
-  pantalla y deslizamiento táctil en iPad. Los detalles se muestran con **D**.
+* **Presentación**: solo el logotipo y la presentación (sin descargas, tema ni ajustes). Una sección a la vez,
+  navegación con teclado (← → espacio) o deslizando en iPad. Para pasar a Consultoría: tecla **P** o mantener
+  presionado el logotipo.
 * **Consultoría**: tablero con menú lateral y todos los controles, tablas y supuestos.
 
 Ambos comparten la misma sesión: lo que se cambia en uno aparece en el otro. Atajos: **F** pantalla completa,
@@ -100,6 +101,7 @@ si detecta su contenido en `dist/`. Para servirla con autenticación real: ver [
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): módulos, flujo de datos, modos, persistencia
 * [docs/FORMULAS.md](docs/FORMULAS.md): todas las fórmulas y la tabla de validación
 * [docs/PRICING.md](docs/PRICING.md): cómo actualizar precios, proveedores y presupuestos
+* [docs/SPEECH.md](docs/SPEECH.md): speech de 7 minutos para presentar al cliente ficticio
 * [docs/SCENARIOS.md](docs/SCENARIOS.md): escenario de demostración y escenarios de la simulación
 * [docs/BRANDING.md](docs/BRANDING.md): personalizar la identidad visual
 * [docs/DEPLOY.md](docs/DEPLOY.md): instalación, despliegue estático y herramienta interna

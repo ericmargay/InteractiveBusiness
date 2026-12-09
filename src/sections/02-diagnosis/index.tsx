@@ -3,7 +3,7 @@ import * as React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, FlaskConical, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SectionHeader, SectionShell } from '@/components/common/Layout';
+import { SectionHeader, SectionShell, ToolOnly } from '@/components/common/Layout';
 import { goTo } from '@/components/app/nav';
 import { toast } from '@/components/app/toast';
 import { FIELDS, FIELD_BY_ID, GROUPS, type FieldGroup } from '@/config/assessment';
@@ -58,7 +58,7 @@ export default function DiagnosisSection() {
   }, [jump, reduce, step]);
 
   const actions = (
-    <>
+    <ToolOnly>
       <Button variant="secondary" onClick={loadDemo}>
         <FlaskConical /> {t('Cargar escenario de demostración', 'Load demo scenario')}
       </Button>
@@ -67,7 +67,7 @@ export default function DiagnosisSection() {
           <Wand2 /> {t('Completar pendientes con demo', 'Fill pending with demo')}
         </Button>
       )}
-    </>
+    </ToolOnly>
   );
 
   const groupFields = (g: FieldGroup) => FIELDS.filter((f) => f.group === g);

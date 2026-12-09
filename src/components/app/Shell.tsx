@@ -153,15 +153,47 @@ class SectionBoundary extends React.Component<{ children: React.ReactNode; reset
   }
 }
 
+/** In presentation mode the navigation fades out after a few idle seconds and returns on any movement or touch. */
+function useIdle(enabled: boolean, ms = 2800) {
+  const [idle, setIdle] = React.useState(false);
+  React.useEffect(() => {
+    if (!enabled) {
+      setIdle(false);
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    const wake = () => {
+      setIdle(false);
+      clearTimeout(timer);
+      timer = setTimeout(() => setIdle(true), ms);
+    };
+    wake();
+    const evs = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
+    evs.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+    return () => {
+      clearTimeout(timer);
+      evs.forEach((e) => window.removeEventListener(e, wake));
+    };
+  }, [enabled, ms]);
+  return idle;
+}
+
 function BottomNav() {
   const { l, t } = useI18n();
   const idx = useSectionIndex();
   const mode = useApp((s) => s.ui.mode);
+  const idle = useIdle(mode === 'presentation');
   const prev = SECTIONS[idx - 1];
   const next = SECTIONS[idx + 1];
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center px-4">
-      <div className="glass pointer-events-auto flex items-center gap-1 rounded-2xl border border-border-strong p-1.5 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.5)]">
+    <div className={cn('pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center px-4 transition-opacity duration-500', idle && 'opacity-0')}>
+      <div
+        data-nav
+        className={cn(
+          'glass flex items-center gap-1 rounded-2xl border border-border-strong p-1.5 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.5)]',
+          idle ? 'pointer-events-none' : 'pointer-events-auto',
+        )}
+      >
         <button
           type="button"
           onClick={() => step(-1)}

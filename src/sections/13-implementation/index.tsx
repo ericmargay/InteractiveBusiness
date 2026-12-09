@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CalendarClock, Check, CircleDollarSign, Flag, Plus, RefreshCw, Rocket, ShoppingCart, Trash2, X } from 'lucide-react';
-import { Detail, DetailsToggle, Note, Panel, SectionHeader, SectionShell, Stat } from '@/components/common/Layout';
+import { Detail, DetailsToggle, Note, Panel, SectionHeader, SectionShell, Stat, ToolOnly } from '@/components/common/Layout';
 import { NumberField } from '@/components/common/NumberField';
 import { SliderField } from '@/components/common/Fields';
 import { toast } from '@/components/app/toast';
@@ -156,7 +156,9 @@ export default function ImplementationSection() {
               {t('La fase 3 incluye hardware solo si el cliente lo compra. Montos antes de IVA; preliminares hasta confirmar alcance.', 'Phase 3 includes hardware only if the client buys it. Amounts before VAT; preliminary until scope is confirmed.')}
             </p>
           </Panel>
-          <FinancialSyncCard />
+          <ToolOnly>
+            <FinancialSyncCard />
+          </ToolOnly>
         </div>
       </div>
 

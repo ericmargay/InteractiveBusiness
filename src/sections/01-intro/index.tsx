@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Clock, Database, FlaskConical, ListChecks, Lock, Repeat, Target, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Segmented } from '@/components/ui/segmented';
-import { Detail, SectionShell } from '@/components/common/Layout';
+import { Detail, SectionShell, ToolOnly } from '@/components/common/Layout';
 import { Icon } from '@/components/common/Icon';
 import { goTo } from '@/components/app/nav';
 import { toast } from '@/components/app/toast';
@@ -113,10 +113,12 @@ export default function IntroSection() {
               {t('Comenzar diagnóstico', 'Start assessment')}
               <ArrowRight />
             </Button>
-            <Button size="lg" variant="secondary" onClick={loadDemo}>
-              <FlaskConical />
-              {t('Cargar escenario de demostración', 'Load demo scenario')}
-            </Button>
+            <ToolOnly>
+              <Button size="lg" variant="secondary" onClick={loadDemo}>
+                <FlaskConical />
+                {t('Cargar escenario de demostración', 'Load demo scenario')}
+              </Button>
+            </ToolOnly>
           </motion.div>
           <motion.p
             initial={reduce ? false : { opacity: 0 }}

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useDerived } from '@/state/hooks';
 import { useApp } from '@/state/store';
 import { Button } from '@/components/ui/button';
+import { ToolOnly } from '@/components/common/Layout';
 
 const SEV: Record<Severity, { es: string; en: string; Icon: typeof AlertOctagon; cls: string }> = {
   high: { es: 'Prioridad alta', en: 'High priority', Icon: AlertOctagon, cls: 'bg-negative-soft text-negative' },
@@ -111,9 +112,11 @@ export function OpportunityCards({ presenting }: { presenting: boolean }) {
             <Button size="sm" variant="secondary" onClick={() => goTo('diagnosis')}>
               {t('Ir al diagnóstico', 'Go to assessment')}
             </Button>
-            <Button size="sm" variant="ghost" onClick={() => useApp.getState().loadDemo('replace')}>
-              {t('Cargar escenario de demostración', 'Load demo scenario')}
-            </Button>
+            <ToolOnly>
+              <Button size="sm" variant="ghost" onClick={() => useApp.getState().loadDemo('replace')}>
+                {t('Cargar escenario de demostración', 'Load demo scenario')}
+              </Button>
+            </ToolOnly>
           </div>
         )}
       </div>

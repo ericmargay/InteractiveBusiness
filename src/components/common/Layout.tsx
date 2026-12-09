@@ -127,17 +127,18 @@ export function Detail({ children, fallback = null }: { children: React.ReactNod
   return <>{children}</>;
 }
 
+/**
+ * Presentation mode shows only the presentation: no details/settings button on screen.
+ * (The presenter can still toggle details with the D key.) Consulting mode shows everything already.
+ */
 export function DetailsToggle() {
-  const { t } = useI18n();
+  return null;
+}
+
+/** Tool actions (exports, load demo, simulator wiring…) that only belong to consulting mode. */
+export function ToolOnly({ children }: { children: React.ReactNode }) {
   const mode = useMode();
-  const show = useApp((s) => s.ui.showDetails);
-  const setUi = useApp((s) => s.setUi);
-  if (mode !== 'presentation') return null;
-  return (
-    <Button size="sm" variant="ghost" onClick={() => setUi({ showDetails: !show })}>
-      {show ? t('Ocultar detalles', 'Hide details') : t('Ver detalles y ajustes', 'Show details and controls')}
-    </Button>
-  );
+  return mode === 'consulting' ? <>{children}</> : null;
 }
 
 export function Panel({ title, description, children, className, actions }: { title?: React.ReactNode; description?: React.ReactNode; children: React.ReactNode; className?: string; actions?: React.ReactNode }) {
@@ -171,14 +172,16 @@ export function PendingBlock({ missing, className }: { missing: string[]; classN
           </span>
         ))}
       </div>
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="secondary" onClick={() => useApp.getState().setUi({ sectionId: 'diagnosis' })}>
-          {t('Ir al diagnóstico', 'Go to assessment')}
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => loadDemo('fillPending')}>
-          {t('Completar pendientes con supuestos de demostración', 'Fill pending with demo assumptions')}
-        </Button>
-      </div>
+      <ToolOnly>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" onClick={() => useApp.getState().setUi({ sectionId: 'diagnosis' })}>
+            {t('Ir al diagnóstico', 'Go to assessment')}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => loadDemo('fillPending')}>
+            {t('Completar pendientes con supuestos de demostración', 'Fill pending with demo assumptions')}
+          </Button>
+        </div>
+      </ToolOnly>
     </div>
   );
 }

@@ -21,6 +21,7 @@ import { SettingsDialog, ShortcutsDialog } from './SettingsDialog';
 import { toast } from './toast';
 
 export function Brand({ compact }: { compact?: boolean }) {
+  const presenting = useApp((s) => s.ui.mode === 'presentation');
   return (
     <div className="flex items-center gap-2.5">
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
@@ -31,7 +32,7 @@ export function Brand({ compact }: { compact?: boolean }) {
         </g>
       </svg>
       {!compact && (
-        <div className="hidden whitespace-nowrap leading-tight xl:block">
+        <div className={cn('whitespace-nowrap leading-tight', presenting ? 'block' : 'hidden xl:block')}>
           <div className="text-[13px] font-semibold tracking-tight">Real Estate Intelligence</div>
           <div className="text-[11px] text-fg-subtle">Interactive Business Proposal</div>
         </div>
@@ -91,6 +92,7 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
   const [settings, setSettings] = React.useState(false);
   const [help, setHelp] = React.useState(false);
   const name = clientName(session);
+  const pressTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   React.useEffect(() => {
     const h = () => setHelp(true);
@@ -98,9 +100,36 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
     return () => window.removeEventListener('rei:help', h);
   }, []);
 
+  // Presentation mode: only the logo. Hidden presenter control: long-press the logo (or press P) for consulting mode.
+  if (ui.mode === 'presentation') {
+    const startPress = () => {
+      clearTimeout(pressTimer.current);
+      pressTimer.current = setTimeout(() => {
+        setUi({ mode: 'consulting' });
+        toast(t('Modo consultoría', 'Consulting mode'));
+      }, 900);
+    };
+    const cancelPress = () => clearTimeout(pressTimer.current);
+    return (
+      <header className="relative z-30 flex h-14 shrink-0 items-center px-4 sm:px-6">
+        <div
+          className="select-none [-webkit-touch-callout:none]"
+          onPointerDown={startPress}
+          onPointerUp={cancelPress}
+          onPointerLeave={cancelPress}
+          onPointerCancel={cancelPress}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <Brand />
+        </div>
+        <ShortcutsDialog open={help} onOpenChange={setHelp} />
+      </header>
+    );
+  }
+
   return (
     <header className="glass relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border px-3 sm:px-4">
-      <Button size="icon-sm" variant="ghost" onClick={onMenu} aria-label={t('Menú de secciones', 'Sections menu')} className={cn(ui.mode === 'consulting' && 'md:hidden')}>
+      <Button size="icon-sm" variant="ghost" onClick={onMenu} aria-label={t('Menú de secciones', 'Sections menu')} className="md:hidden">
         <Menu />
       </Button>
       <Brand />
@@ -227,8 +256,8 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
             <DropdownItem onSelect={() => setSettings(true)}>
               <Settings2 /> {t('Ajustes (moneda, tipo de cambio, guardado)', 'Settings (currency, FX, saving)')}
             </DropdownItem>
-            <DropdownItem onSelect={() => setUi({ mode: ui.mode === 'presentation' ? 'consulting' : 'presentation' })} className="md:hidden">
-              <Monitor /> {ui.mode === 'presentation' ? t('Modo consultoría', 'Consulting mode') : t('Modo presentación', 'Presentation mode')}
+            <DropdownItem onSelect={() => setUi({ mode: 'presentation' })} className="md:hidden">
+              <Monitor /> {t('Modo presentación', 'Presentation mode')}
             </DropdownItem>
             <DropdownItem onSelect={() => toggleFullscreen()}>
               <Maximize /> {t('Pantalla completa', 'Full screen')}

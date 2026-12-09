@@ -1,7 +1,7 @@
 // KPI dashboard (brief §21): baseline vs. results, measurement period, closing lag and
 // confounding factors. Nothing here attributes every change to AI.
 import { ArrowDownRight, ArrowUpRight, ClipboardCheck, Minus } from 'lucide-react';
-import { Detail, Note } from '@/components/common/Layout';
+import { Detail, Note, ToolOnly } from '@/components/common/Layout';
 import { NumberField, type NumberKind } from '@/components/common/NumberField';
 import { toast } from '@/components/app/toast';
 import { Button } from '@/components/ui/button';
@@ -96,9 +96,11 @@ export function Kpis() {
             {t('Se registra una línea base antes del piloto y se compara con los resultados del periodo de medición.', 'A baseline is recorded before the pilot and compared with the results of the measurement period.')}
           </p>
         </div>
-        <Button size="sm" variant="secondary" onClick={takeBaseline}>
-          <ClipboardCheck /> {t('Tomar línea base del diagnóstico', 'Take baseline from the assessment')}
-        </Button>
+        <ToolOnly>
+          <Button size="sm" variant="secondary" onClick={takeBaseline}>
+            <ClipboardCheck /> {t('Tomar línea base del diagnóstico', 'Take baseline from the assessment')}
+          </Button>
+        </ToolOnly>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
